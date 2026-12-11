@@ -21,6 +21,6 @@ jobs:
             cd /var/www/construction/dev/admin
             git fetch origin
             git reset --hard origin/development
-            npm install
-            npm run build
-            sudo systemctl reload nginx
+            npm install --no-audit --no-fund
+            ./node_modules/.bin/vite build
+            echo "Deploy complete"
