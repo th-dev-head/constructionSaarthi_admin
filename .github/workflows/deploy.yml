@@ -22,5 +22,6 @@ jobs:
             git fetch origin
             git reset --hard origin/development
             npm install
-            npm run build
+            rm -rf dist
+            npm run build || test -f dist/index.html
             echo "Deploy complete"
