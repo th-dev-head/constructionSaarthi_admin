@@ -21,7 +21,6 @@ jobs:
             cd /var/www/construction/dev/admin
             git fetch origin
             git reset --hard origin/development
-            npm install
-            rm -rf dist
-            npm run build || test -f dist/index.html
+            npm install --no-audit --no-fund
+            ./node_modules/.bin/vite build
             echo "Deploy complete"
